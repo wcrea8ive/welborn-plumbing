@@ -10,12 +10,12 @@ import Image from "next/image";
 import HeroTabs from "@/components/HeroTabs";
 
 const services = [
-  { t: "Leak Detection", img: "/images/leak.jpg" },
-  { t: "Water Heater", img: "/images/heater.jpg" },
-  { t: "Home Remodel", img: "/images/remodel.jpg" },
-  { t: "Filtration System", img: "/images/filter.jpg" },
-  { t: "Rough-Ins Fixtures", img: "/images/rough.jpg" },
-  { t: "Ground Work", img: "/images/ground.jpg" },
+  { t: "Leak Detection", img: "/images/leak-detection.jpg" },
+  { t: "Water Heater", img: "/images/water-heater.jpg" },
+  { t: "Home Remodel", img: "/images/home-remodel.jpg" },
+  { t: "Filtration System", img: "/images/filtration-system.jpg" },
+  { t: "Rough-Ins Fixtures", img: "/images/rough-ins-fixtures.jpg" },
+  { t: "Ground Work", img: "/images/ground-work.jpg" },
 ];
 
 const areas = [
@@ -39,19 +39,19 @@ const areas = [
 const heroTabs = [
   {
     t: "Commercial",
-    img: "/images/ground.jpg",
+    img: "/images/ground-work.jpg",
     alt: "Commercial plumbing pipe work",
     text: "We offer comprehensive plumbing services for businesses of all sizes, handling everything from routine maintenance to major repairs.",
   },
   {
     t: "Residential",
-    img: "/images/filter.jpg",
+    img: "/images/filtration-system.jpg",
     alt: "Under-sink water filtration system",
     text: "We're dedicated to treating Remington residents with the utmost care and respect from the first call. Satisfaction guaranteed!",
   },
   {
     t: "New Construction",
-    img: "/images/heater.jpg",
+    img: "/images/water-heater.jpg",
     alt: "Plumber installing a water heater",
     text: "Welborn Plumbing and Gas has extensive experience installing and setting up complete plumbing systems for new construction projects.",
   },
@@ -137,7 +137,7 @@ export default function Home() {
       {/* Hero */}
       <section
         className="relative flex h-[660px] flex-col items-center justify-center bg-cover bg-center text-center text-brand-foreground"
-        style={{ backgroundImage: "url('/images/hero.jpg')" }}
+        style={{ backgroundImage: "url('/images/hero-plumber.jpg')" }}
       >
         <div className="absolute inset-0 bg-ink/45" />
         <div className="relative px-4">
