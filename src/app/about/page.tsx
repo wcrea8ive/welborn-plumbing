@@ -4,9 +4,9 @@ import SiteFooter from "@/components/SiteFooter";
 import ScheduleBanner from "@/components/ScheduleBanner";
 
 export const metadata: Metadata = {
-  title: "About Us | Welborn Plumbing & Gas",
+  title: "About Us",
   description:
-    "Learn about Welborn Plumbing & Gas — your trusted local experts for plumbing and gas services in Fauquier County, VA and surrounding areas since 2020.",
+    "Since 2020, Welborn Plumbing & Gas has delivered reliable plumbing and gas services across Virginia. Certified technicians, upfront pricing, and a customer-first approach on every job.",
 };
 
 const wrap = "mx-auto w-full max-w-[1120px] px-6";

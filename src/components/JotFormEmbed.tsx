@@ -10,7 +10,7 @@ export default function JotFormEmbed({ formId }: { formId: string }) {
       const [cmd, value] = e.data.split(":");
       const iframe = iframeRef.current;
       if (!iframe) return;
-      if (cmd === "setHeight") iframe.style.height = `${value}px`;
+      if (cmd === "setHeight") iframe.style.height = `${Math.min(Number(value), 110)}px`;
       if (cmd === "reloadPage") window.location.reload();
     };
     window.addEventListener("message", handleMessage);

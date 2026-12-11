@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-type Tab = { t: string; img: string; alt: string; text: string };
+type Tab = { t: string; img: string; alt: string; text: string; href: string };
 
 export default function HeroTabs({ tabs }: { tabs: Tab[] }) {
   const [openTab, setOpenTab] = useState<number | null>(null);
@@ -40,12 +41,12 @@ export default function HeroTabs({ tabs }: { tabs: Tab[] }) {
               <p className="mt-3 hidden text-base font-normal leading-relaxed sm:block">
                 {tab.text}
               </p>
-              <a
-                href="#services"
+              <Link
+                href={tab.href}
                 className="mt-5 inline-flex items-center gap-1 text-[11px] font-bold"
               >
                 READ MORE <ArrowRight className="size-3.5" />
-              </a>
+              </Link>
             </div>
             <button
               type="button"

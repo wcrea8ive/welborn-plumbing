@@ -13,13 +13,14 @@ const rubik = Rubik({
 });
 
 export const metadata: Metadata = {
-  title: "Welborn Plumbing & Gas | Expert Plumbing in Fauquier County, VA",
+  title: {
+    default: "Welborn Plumbing & Gas",
+    template: "%s – Welborn Plumbing & Gas",
+  },
   description:
-    "Licensed and insured plumbing and gas services in Fauquier County, VA and surrounding areas.",
+    "Expert plumbing and gas services in Fauquier County, VA. Licensed and insured team serving Remington, Warrenton, Culpeper and surrounding areas since 2020.",
   openGraph: {
-    title: "Welborn Plumbing & Gas",
-    description:
-      "Expert plumbing solutions serving Fauquier County, VA and the surrounding areas.",
+    siteName: "Welborn Plumbing & Gas",
     type: "website",
   },
   twitter: { card: "summary_large_image" },

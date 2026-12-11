@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getService(slug);
   if (!service) return {};
   return {
-    title: `${service.name} | Welborn Plumbing & Gas`,
+    title: service.seoTitle,
     description: service.intro,
   };
 }
@@ -35,18 +35,30 @@ export default async function ServicePage({ params }: Props) {
       <section className="py-14">
         <div className="mx-auto w-full max-w-[1120px] px-6">
           <div className="grid gap-10 md:grid-cols-[240px_1fr]">
-            {/* Sidebar */}
             <ServicesSidebar activeSlug={slug} />
 
-            {/* Content */}
             <article>
               <h1 className="text-[26px] font-bold leading-snug">{service.title}</h1>
-              <p className="mt-4 text-base leading-relaxed text-foreground/85">{service.intro}</p>
+              {service.subtitle && (
+                <p className="mt-2 text-base italic text-ink/60">{service.subtitle}</p>
+              )}
+              <p className="mt-4 text-base leading-relaxed text-ink/80">{service.intro}</p>
 
               {service.sections.map((section) => (
                 <div key={section.heading} className="mt-8">
                   <h2 className="text-xl font-bold">{section.heading}</h2>
-                  <p className="mt-2 text-base leading-relaxed text-foreground/85">{section.body}</p>
+                  {section.body && (
+                    <p className="mt-2 text-base leading-relaxed text-ink/80">{section.body}</p>
+                  )}
+                  {section.items && (
+                    <ul className="mt-3 list-disc space-y-2 pl-5">
+                      {section.items.map((item) => (
+                        <li key={item.label} className="text-base leading-relaxed text-ink/80">
+                          <strong className="font-semibold text-ink">{item.label}</strong>: {item.text}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </article>

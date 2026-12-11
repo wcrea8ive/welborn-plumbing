@@ -1,13 +1,28 @@
 "use client";
 import { usePathname } from "next/navigation";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Smartphone, Mail, ChevronDown } from "lucide-react";
+import { services } from "@/lib/services";
 
 const wrap = "mx-auto w-full max-w-[1120px] px-6";
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const servicesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
+
   const active = (path: string) =>
     path === "/services"
       ? pathname.startsWith("/services") ? "text-brand" : ""
@@ -50,7 +65,7 @@ export default function SiteHeader() {
                 (703) 763-9840
               </a>
               <Link
-                href="/about"
+                href="/contact"
                 className="rounded-full bg-brand px-8 py-3 text-sm font-bold text-brand-foreground"
               >
                 SCHEDULE SERVICE
@@ -59,13 +74,34 @@ export default function SiteHeader() {
             <nav className="flex flex-wrap justify-center items-center gap-2 text-sm font-bold md:justify-end">
               <Link className={`px-4 py-2 ${active("/")}`} href="/">HOME</Link>
               <Link className={`px-4 py-2 ${active("/about")}`} href="/about">ABOUT US</Link>
-              <Link className={`flex items-center gap-1 px-4 py-2 ${active("/services")}`} href="/services">
-                SERVICES <ChevronDown className="size-3" />
-              </Link>
-              <Link className="rounded-full bg-alert px-4 py-3 text-brand-foreground" href="#">
+              <div ref={servicesRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setServicesOpen((o) => !o)}
+                  className={`flex items-center gap-1 px-4 py-2 ${active("/services")}`}
+                >
+                  SERVICES
+                  <ChevronDown className={`size-3 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
+                </button>
+                {servicesOpen && (
+                  <div className="absolute left-0 top-full z-50 w-52 border border-ink/10 bg-background shadow-lg">
+                    {services.map((s) => (
+                      <Link
+                        key={s.slug}
+                        href={`/services/${s.slug}`}
+                        onClick={() => setServicesOpen(false)}
+                        className="block border-b border-ink/10 px-5 py-3 text-xs font-bold uppercase last:border-b-0 hover:bg-soft"
+                      >
+                        {s.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <Link className="rounded-full bg-alert px-4 py-3 text-brand-foreground" href="/specials">
                 SPECIALS
               </Link>
-              <Link className={`px-4 py-2 ${active("/contact")}`} href="/#contact">
+              <Link className={`px-4 py-2 ${active("/contact")}`} href="/contact">
                 CONTACT US
               </Link>
             </nav>

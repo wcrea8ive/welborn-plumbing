@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import HeroTabs from "@/components/HeroTabs";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: { absolute: "Welborn Plumbing & Gas" },
+  description:
+    "Welcome to Welborn Plumbing and Gas — your trusted local experts for plumbing and gas services in Fauquier County, VA and surrounding areas. Licensed, insured, and ready to help with installation, repair, and maintenance.",
+};
 
 const services = [
   { t: "Leak Detection", img: "/images/leak-detection.jpg", slug: "leak-detection" },
@@ -24,18 +31,21 @@ const heroTabs = [
     img: "/images/ground-work.jpg",
     alt: "Commercial plumbing pipe work",
     text: "We offer comprehensive plumbing services for businesses of all sizes, handling everything from routine maintenance to major repairs.",
+    href: "/contact",
   },
   {
     t: "Residential",
     img: "/images/filtration-system.jpg",
     alt: "Under-sink water filtration system",
     text: "We're dedicated to treating Remington residents with the utmost care and respect from the first call. Satisfaction guaranteed!",
+    href: "/about",
   },
   {
     t: "New Construction",
     img: "/images/water-heater.jpg",
     alt: "Plumber installing a water heater",
     text: "Welborn Plumbing and Gas has extensive experience installing and setting up complete plumbing systems for new construction projects.",
+    href: "/services/rough-ins-fixtures",
   },
 ];
 
@@ -105,14 +115,6 @@ export default function Home() {
                 </Link>
               </div>
             ))}
-          </div>
-          <div className="mt-8 text-center">
-            <a
-              href="#services"
-              className="inline-block rounded-full bg-brand px-8 py-3 text-sm font-bold text-brand-foreground"
-            >
-              VIEW SERVICES
-            </a>
           </div>
         </div>
       </section>

@@ -31,7 +31,7 @@ export default function ScheduleBanner() {
           }`}
         >
           <div className="overflow-hidden">
-            <div className="pb-10">
+            <div className="pb-6">
               <JotFormEmbed formId="263444797385170" />
             </div>
           </div>

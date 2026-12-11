@@ -23,8 +23,8 @@ export default function SiteFooter() {
               <Link href="/services" className="hover:underline">Services</Link>
               <ChevronDown className="size-3" />
             </li>
-            <li>Specials</li>
-            <li><Link href="/#contact" className="hover:underline">Contact Us</Link></li>
+            <li><Link href="/specials" className="hover:underline">Specials</Link></li>
+            <li><Link href="/contact" className="hover:underline">Contact Us</Link></li>
           </ul>
         </div>
         <div>
