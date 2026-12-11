@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import JotFormEmbed from "@/components/JotFormEmbed";
+import ScheduleBanner from "@/components/ScheduleBanner";
 
 export const metadata: Metadata = {
   title: "About Us | Welborn Plumbing & Gas",
@@ -16,17 +16,7 @@ export default function AboutPage() {
     <div className="font-sans text-ink">
       <SiteHeader />
 
-      {/* Schedule Service Banner */}
-      <section className="bg-brand py-14 text-brand-foreground">
-        <div className={`${wrap} text-center`}>
-          <h2 className="font-display text-3xl font-bold tracking-widest">
-            SCHEDULE SERVICE
-          </h2>
-          <div className="mt-8">
-            <JotFormEmbed formId="263444797385170" />
-          </div>
-        </div>
-      </section>
+      <ScheduleBanner />
 
       {/* About heading */}
       <section className="bg-soft py-16 text-center">
