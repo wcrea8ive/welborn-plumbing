@@ -4,12 +4,12 @@ import SiteFooter from "@/components/SiteFooter";
 import Link from "next/link";
 
 const services = [
-  { t: "Leak Detection", img: "/images/leak-detection.jpg" },
-  { t: "Water Heater", img: "/images/water-heater.jpg" },
-  { t: "Home Remodel", img: "/images/home-remodel.jpg" },
-  { t: "Filtration System", img: "/images/filtration-system.jpg" },
-  { t: "Rough-Ins Fixtures", img: "/images/rough-ins-fixtures.jpg" },
-  { t: "Ground Work", img: "/images/ground-work.jpg" },
+  { t: "Leak Detection", img: "/images/leak-detection.jpg", slug: "leak-detection" },
+  { t: "Water Heater", img: "/images/water-heater.jpg", slug: "water-heaters" },
+  { t: "Home Remodel", img: "/images/home-remodel.jpg", slug: "home-remodel" },
+  { t: "Filtration System", img: "/images/filtration-system.jpg", slug: "filtration-systems" },
+  { t: "Rough-Ins Fixtures", img: "/images/rough-ins-fixtures.jpg", slug: "rough-ins-fixtures" },
+  { t: "Ground Work", img: "/images/ground-work.jpg", slug: "ground-work" },
 ];
 
 const areas = [
@@ -97,12 +97,12 @@ export default function Home() {
                 <h3 className="relative font-display text-[26px] font-bold text-brand-foreground uppercase drop-shadow">
                   {s.t}
                 </h3>
-                <a
-                  href="#"
+                <Link
+                  href={`/services/${s.slug}`}
                   className="relative rounded-full border-2 border-brand-foreground px-7 py-2 text-xs font-bold text-brand-foreground"
                 >
                   READ MORE
-                </a>
+                </Link>
               </div>
             ))}
           </div>

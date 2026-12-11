@@ -8,7 +8,10 @@ const wrap = "mx-auto w-full max-w-[1120px] px-6";
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const active = (path: string) => pathname === path ? "text-brand" : "";
+  const active = (path: string) =>
+    path === "/services"
+      ? pathname.startsWith("/services") ? "text-brand" : ""
+      : pathname === path ? "text-brand" : "";
 
   return (
     <>
@@ -56,7 +59,7 @@ export default function SiteHeader() {
             <nav className="flex flex-wrap justify-center items-center gap-2 text-sm font-bold md:justify-end">
               <Link className={`px-4 py-2 ${active("/")}`} href="/">HOME</Link>
               <Link className={`px-4 py-2 ${active("/about")}`} href="/about">ABOUT US</Link>
-              <Link className="flex items-center gap-1 px-4 py-2" href="/#services">
+              <Link className={`flex items-center gap-1 px-4 py-2 ${active("/services")}`} href="/services">
                 SERVICES <ChevronDown className="size-3" />
               </Link>
               <Link className="rounded-full bg-alert px-4 py-3 text-brand-foreground" href="#">

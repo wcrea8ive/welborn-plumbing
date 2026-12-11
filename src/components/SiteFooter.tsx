@@ -20,7 +20,7 @@ export default function SiteFooter() {
           <ul className="mt-3 space-y-1.5 text-xs">
             <li><Link href="/about" className="hover:underline">About Us</Link></li>
             <li className="flex items-center gap-1">
-              <Link href="/#services" className="hover:underline">Services</Link>
+              <Link href="/services" className="hover:underline">Services</Link>
               <ChevronDown className="size-3" />
             </li>
             <li>Specials</li>
