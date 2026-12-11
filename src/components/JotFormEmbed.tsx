@@ -2,19 +2,31 @@
 import { useEffect, useRef } from "react";
 
 export default function JotFormEmbed({ formId }: { formId: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
-    const container = ref.current;
-    if (!container) return;
-    const script = document.createElement("script");
-    script.src = `https://form.jotform.com/jsform/${formId}`;
-    script.type = "text/javascript";
-    container.appendChild(script);
-    return () => {
-      if (container.contains(script)) container.removeChild(script);
+    const handleMessage = (e: MessageEvent) => {
+      if (typeof e.data !== "string") return;
+      const [cmd, value] = e.data.split(":");
+      const iframe = iframeRef.current;
+      if (!iframe) return;
+      if (cmd === "setHeight") iframe.style.height = `${value}px`;
+      if (cmd === "reloadPage") window.location.reload();
     };
-  }, [formId]);
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, []);
 
-  return <div ref={ref} />;
+  return (
+    <iframe
+      ref={iframeRef}
+      id={`JotFormIFrame-${formId}`}
+      title="Schedule Service"
+      src={`https://form.jotform.com/${formId}`}
+      style={{ width: "100%", border: "none", height: "152px", display: "block" }}
+      scrolling="no"
+      allow="geolocation; microphone; camera; fullscreen"
+      allowTransparency={true}
+    />
+  );
 }

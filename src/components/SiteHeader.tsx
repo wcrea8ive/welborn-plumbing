@@ -30,7 +30,7 @@ export default function SiteHeader() {
       </div>
 
       <header className="border-b border-border bg-background">
-        <div className={`${wrap} flex flex-wrap items-center justify-between gap-5 py-4`}>
+        <div className={`${wrap} flex flex-col items-center gap-4 py-4 md:flex-row md:justify-between`}>
           <Link href="/" className="leading-none">
             <Image
               src="/images/logo.png"
@@ -41,8 +41,8 @@ export default function SiteHeader() {
               priority
             />
           </Link>
-          <div className="flex min-w-0 flex-col items-end gap-4">
-            <div className="flex flex-wrap items-center justify-end gap-6">
+          <div className="flex min-w-0 flex-col items-center gap-4 md:items-end">
+            <div className="flex flex-wrap items-center justify-center gap-6 md:justify-end">
               <a href="tel:7037639840" className="font-display text-[26px] font-bold">
                 (703) 763-9840
               </a>
@@ -53,7 +53,7 @@ export default function SiteHeader() {
                 SCHEDULE SERVICE
               </Link>
             </div>
-            <nav className="flex flex-wrap justify-end items-center gap-2 text-sm font-bold">
+            <nav className="flex flex-wrap justify-center items-center gap-2 text-sm font-bold md:justify-end">
               <Link className={`px-4 py-2 ${active("/")}`} href="/">HOME</Link>
               <Link className={`px-4 py-2 ${active("/about")}`} href="/about">ABOUT US</Link>
               <Link className="flex items-center gap-1 px-4 py-2" href="/#services">
